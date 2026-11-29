@@ -15,6 +15,8 @@ abstract class Money  {
     }
 
     abstract Money times(int multiplier);
+
+    abstract String currency();
 }
 
 //--
@@ -25,6 +27,10 @@ class Dollar extends Money {
     }
     Money times(int multiplier)  {
         return new Dollar(amount * multiplier);
+    }
+
+    String currency() {
+        return "USD";
     }
 }
 
@@ -42,6 +48,11 @@ public void testEquality() {
     assertFalse(Money.franc(5).equals(Money.dollar(5)));
 }
 
+public void testCurrency() {
+    assertEquals("USD", Money.dollar(1).currency());
+    assertEquals("CHF", Money.franc(1).currency());
+}
+
 //--
 
 public void testFrancMultiplication() {
@@ -56,5 +67,9 @@ class Franc extends Money {
     }
     Money times(int multiplier)  {
         return new Franc(amount * multiplier);
+    }
+
+    String currency() {
+        return "CHF";
     }
 }
