@@ -22,15 +22,18 @@ abstract class Money  {
 //--
 
 class Dollar extends Money {
+    private String currency;
+
     Dollar(int amount) {
-        this.amount= amount;
+        this.amount = amount;
+        currency = "USD";
     }
     Money times(int multiplier)  {
         return new Dollar(amount * multiplier);
     }
 
     String currency() {
-        return "USD";
+        return currency;
     }
 }
 
@@ -62,14 +65,17 @@ public void testFrancMultiplication() {
 }
 
 class Franc extends Money {
+    private String currency;
+
     Franc(int amount) {
-        this.amount= amount;
+        this.amount = amount;
+        currency = "CHF";
     }
     Money times(int multiplier)  {
         return new Franc(amount * multiplier);
     }
 
     String currency() {
-        return "CHF";
+        return currency;
     }
 }
