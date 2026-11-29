@@ -30,7 +30,7 @@ class Dollar extends Money {
         currency = "USD";
     }
     Money times(int multiplier)  {
-        return new Dollar(amount * multiplier);
+        return Money.dollar(amount * multiplier);
     }
 }
 
@@ -67,6 +67,6 @@ class Franc extends Money {
         currency = "CHF";
     }
     Money times(int multiplier)  {
-        return new Franc(amount * multiplier);
+        return Money.franc(amount * multiplier);
     }
 }
