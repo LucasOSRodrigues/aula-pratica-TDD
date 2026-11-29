@@ -1,5 +1,6 @@
 abstract class Money  {
     protected int amount;
+    protected String currency;
 
     public boolean equals(Object object)  {
         Money money = (Money) object;
@@ -16,24 +17,20 @@ abstract class Money  {
 
     abstract Money times(int multiplier);
 
-    abstract String currency();
+    String currency() {
+        return currency;
+    }
 }
 
 //--
 
 class Dollar extends Money {
-    private String currency;
-
-    Dollar(int amount) {
+    Dollar(int amount)  {
         this.amount = amount;
         currency = "USD";
     }
     Money times(int multiplier)  {
         return new Dollar(amount * multiplier);
-    }
-
-    String currency() {
-        return currency;
     }
 }
 
@@ -65,17 +62,11 @@ public void testFrancMultiplication() {
 }
 
 class Franc extends Money {
-    private String currency;
-
     Franc(int amount) {
         this.amount = amount;
         currency = "CHF";
     }
     Money times(int multiplier)  {
         return new Franc(amount * multiplier);
-    }
-
-    String currency() {
-        return currency;
     }
 }
