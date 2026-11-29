@@ -8,11 +8,11 @@ abstract class Money  {
     }
 
     static Money dollar(int amount)  {
-        return new Dollar(amount);
+        return new Dollar(amount, "USD");
     }
 
     static Money franc(int amount) {
-        return new Franc(amount);
+        return new Franc(amount, "CHF");
     }
 
     abstract Money times(int multiplier);
@@ -25,9 +25,9 @@ abstract class Money  {
 //--
 
 class Dollar extends Money {
-    Dollar(int amount)  {
+    Dollar(int amount, String currency)  {
         this.amount = amount;
-        currency = "USD";
+        this.currency = currency;
     }
     Money times(int multiplier)  {
         return Money.dollar(amount * multiplier);
@@ -62,9 +62,9 @@ public void testFrancMultiplication() {
 }
 
 class Franc extends Money {
-    Franc(int amount) {
+    Franc(int amount, String currency) {
         this.amount = amount;
-        currency = "CHF";
+        this.currency = currency;
     }
     Money times(int multiplier)  {
         return Money.franc(amount * multiplier);
