@@ -1,10 +1,16 @@
-class Money  {
+abstract class Money  {
     protected int amount;
 
     public boolean equals(Object object)  {
         Money money = (Money) object;
         return amount == money.amount && getClass().equals(money.getClass());
     }
+
+    static Dollar dollar(int amount)  {
+        return new Dollar(amount);
+    }
+
+    abstract Money times(int multiplier);
 }
 
 //--
@@ -19,9 +25,9 @@ class Dollar extends Money {
 }
 
 public void testMultiplication() {
-    Dollar five = new Dollar(5);
-    assertEquals(new Dollar(10), five.times(2));
-    assertEquals(new Dollar(15), five.times(3));
+    Money five = Money.dollar(5);
+    assertEquals(Money.dollar(10), five.times(2));
+    assertEquals(Money.dollar(15), five.times(3));
 }
 
 public void testEquality() {
